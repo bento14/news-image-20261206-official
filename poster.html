@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World Today — 6 December 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #f4efe4;
+    color: #1c1a16;
+    padding: 22px 34px 16px;
+  }
+  .page { height: 100%; display: flex; flex-direction: column; }
+
+  /* ---------- Masthead ---------- */
+  .masthead { text-align: center; border-bottom: 5px double #143d2b; padding-bottom: 9px; }
+  .masthead .over {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px; letter-spacing: 5px; font-weight: bold;
+    color: #8a2b1d; text-transform: uppercase;
+  }
+  .masthead h1 {
+    font-size: 63px; line-height: 1.0; font-weight: 900;
+    color: #143d2b; letter-spacing: 1px; margin: 4px 0 2px;
+  }
+  .dateline {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: Arial, Helvetica, sans-serif;
+    border-top: 2px solid #143d2b; border-bottom: 1px solid #143d2b;
+    margin-top: 8px; padding: 5px 2px;
+    font-size: 15px;
+  }
+  .dateline .date { font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #8a2b1d; }
+  .dateline .tag { font-style: italic; color: #55503f; }
+
+  /* ---------- Lead story ---------- */
+  .lead { padding: 13px 0 10px; border-bottom: 2px solid #143d2b; }
+  .kicker {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px; font-weight: bold; letter-spacing: 3px;
+    color: #fff; background: #8a2b1d; display: inline-block;
+    padding: 4px 10px; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .lead h2 {
+    font-size: 40px; line-height: 1.04; font-weight: 900; color: #143d2b;
+  }
+  .lead h2 em { font-style: normal; color: #8a2b1d; }
+  .lead-body { display: flex; gap: 26px; margin-top: 9px; }
+  .lead-body p {
+    flex: 1.55; font-size: 17.5px; line-height: 1.42; color: #2c2a24;
+  }
+  .factbox {
+    flex: 1; background: #143d2b; color: #f4efe4;
+    padding: 11px 15px 9px; font-family: Arial, Helvetica, sans-serif;
+  }
+  .factbox h3 { font-size: 12px; letter-spacing: 3px; color: #e8c96a; margin-bottom: 8px; }
+  .factbox li { list-style: none; font-size: 14.5px; line-height: 1.35; padding: 4px 0; border-top: 1px solid #3c6b52; }
+  .factbox li b { color: #fff; }
+  .source {
+    font-family: Arial, Helvetica, sans-serif; font-size: 12.5px;
+    color: #6d675a; margin-top: 10px; font-style: italic;
+  }
+
+  /* ---------- Four stories, two by two ---------- */
+  .grid {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr; gap: 0;
+    padding: 4px 0 0;
+  }
+  .cell { padding: 11px 18px 8px 0; }
+  .cell:nth-child(even) { padding-left: 18px; padding-right: 0; border-left: 1px solid #b9b09a; }
+  .cell:nth-child(3), .cell:nth-child(4) { border-top: 1px solid #b9b09a; }
+  .cell .kicker { background: #143d2b; font-size: 11.5px; padding: 3px 8px; margin-bottom: 7px; }
+  .cell h3 { font-size: 23px; line-height: 1.12; font-weight: 900; color: #1c1a16; }
+  .cell p { font-size: 15px; line-height: 1.36; color: #33302a; margin-top: 5px; }
+  .cell .source { margin-top: 6px; font-size: 12px; }
+
+  /* ---------- Also in the news ---------- */
+  .ticker {
+    background: #1c1a16; color: #f4efe4; padding: 11px 16px 10px;
+    font-family: Arial, Helvetica, sans-serif; margin-top: 9px;
+  }
+  .ticker h3 { font-size: 12px; letter-spacing: 4px; color: #e8c96a; margin-bottom: 7px; }
+  .ticker ul { display: flex; gap: 0; list-style: none; }
+  .ticker li { flex: 1; font-size: 14.5px; line-height: 1.35; padding: 0 14px; }
+  .ticker li + li { border-left: 1px solid #5a564c; }
+  .ticker li:first-child { padding-left: 0; }
+  .ticker li b { color: #e8c96a; }
+
+  /* ---------- Footer ---------- */
+  .foot {
+    margin-top: 9px; padding-top: 6px; border-top: 1px solid #b9b09a;
+    font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; color: #6d675a;
+    display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="over">One day &middot; Eight stories &middot; As reported</div>
+    <h1>THE WORLD TODAY</h1>
+    <div class="dateline">
+      <span class="tag">Sunday edition &mdash; No. 340</span>
+      <span class="date">6 DECEMBER 2026</span>
+      <span class="tag">Free &middot; Everywhere</span>
+    </div>
+  </header>
+
+  <section class="lead">
+    <span class="kicker">Lead story &middot; Balochistan, Pakistan</span>
+    <h2>Siege at Reko Diq mine ends &mdash; <em>eight hostages killed</em></h2>
+    <div class="lead-body">
+      <p>Gunmen stormed the giant copper-gold mine on 4&nbsp;December and held its
+      workforce for two days. Troops moved in on the night of 5&nbsp;December and
+      freed more than a thousand workers &mdash; but eight hostages were killed
+      before the siege was over.</p>
+      <aside class="factbox">
+        <h3>THE TOLL</h3>
+        <ul>
+          <li><b>8 killed:</b> 1 Australian, 2 South Africans, 5 Pakistanis</li>
+          <li><b>1,000+ workers</b> freed by troops</li>
+          <li><b>Began</b> 4 Dec &middot; <b>Ended</b> night of 5 Dec</li>
+        </ul>
+      </aside>
+    </div>
+    <p class="source">Sources: BBC and Associated Press, 6 December 2026</p>
+  </section>
+
+  <section class="grid">
+    <article class="cell">
+      <span class="kicker">Africa &middot; The Gambia</span>
+      <h3>Gambia votes with marbles as Barrow seeks a third term</h3>
+      <p>Some 1.1 million voters drop glass marbles into drums to choose their
+      president. The result is expected today.</p>
+      <p class="source">Source: Associated Press, 6 December 2026</p>
+    </article>
+
+    <article class="cell">
+      <span class="kicker">Sport &middot; World Chess, Geneva</span>
+      <h3>Game 10: Gukesh&rsquo;s last stand</h3>
+      <p>The champion trails 3&frac12;&ndash;5&frac12; after a 41-move draw in Game 9.
+      He has White today, with five games left to save his crown.</p>
+      <p class="source">Source: FIDE, 6 December 2026</p>
+    </article>
+
+    <article class="cell">
+      <span class="kicker">United States &middot; White House</span>
+      <h3>Waltz to take the White House podium</h3>
+      <p>UN ambassador Mike Waltz &mdash; at the centre of the Signal chat leak &mdash;
+      becomes President Trump&rsquo;s press secretary on 1 January 2027.</p>
+      <p class="source">Source: Associated Press, 6 December 2026</p>
+    </article>
+
+    <article class="cell">
+      <span class="kicker">Technology &middot; Chipmaker</span>
+      <h3>Nvidia delays its accounts</h3>
+      <p>The chip giant postpones its quarterly filing and discloses material
+      weaknesses in its financial controls.</p>
+      <p class="source">Source: Reuters, 6 December 2026</p>
+    </article>
+  </section>
+
+  <section class="ticker">
+    <h3>ALSO IN THE NEWS</h3>
+    <ul>
+      <li><b>Hormuz:</b> US F-16 downed near the strait &mdash; pilot rescued</li>
+      <li><b>China:</b> tunnel fire kills 26</li>
+      <li><b>Climate:</b> UN warns the strongest El Ni&ntilde;o on record will persist into 2027</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>All stories as reported on 6 December 2026. No commentary added.</span>
+    <span>Sources: BBC &middot; AP &middot; FIDE &middot; Reuters</span>
+  </footer>
+
+</div>
+</body>
+</html>
