@@ -1,9 +1,9 @@
 // main.ts — entrypoint for the make.fun news-image bounty (news-image-20261206).
 //
-// The finished front page already exists as entry.png next to this file.
-// This program only validates it against the competition gate and copies it
-// to the grader's output directory. It makes no network calls and writes
-// exactly one file.
+// The finished front page for Sunday 6 December 2026 already exists as
+// entry.png beside this file (rendered from poster.html with Playwright).
+// This program checks it against the competition gate and copies it to the
+// grader's output directory. It makes no network calls and writes one file.
 //
 // Usage: node main.ts
 //   Output goes to $MAKEFUN_OUTPUT_DIR/entry.png, or /output/entry.png
@@ -55,28 +55,18 @@ function validate(png: Buffer): { width: number; height: number } {
   return { width, height };
 }
 
-function run(): void {
-  const image = readFileSync(sourcePath);
-  const { width, height } = validate(image);
-
+function main(): void {
+  const png = readFileSync(sourcePath);
+  const { width, height } = validate(png);
   mkdirSync(outDir, { recursive: true });
   copyFileSync(sourcePath, targetPath);
-
   const written = statSync(targetPath);
-  if (written.size !== image.length) {
-    throw new Error(
-      `copied ${written.size} bytes but the source is ${image.length} bytes.`,
-    );
+  if (written.size !== png.length) {
+    throw new Error("copied file size does not match entry.png.");
   }
-
   console.log(
-    `Wrote ${targetPath} (${image.length} bytes, ${width}x${height}).`,
+    `Wrote ${targetPath}: ${width}x${height} PNG, ${png.length} bytes.`,
   );
 }
 
-try {
-  run();
-} catch (error) {
-  console.error(`main.ts: ${error instanceof Error ? error.message : error}`);
-  process.exit(1);
-}
+main();
